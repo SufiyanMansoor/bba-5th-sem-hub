@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBA 5th Semester Pro Portal</title>
+    <meta name="description" content="BBA 5th Semester study tracker with progress, notes, and smart tools">
+    <meta name="theme-color" content="#4e54c8">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+        <header>
+            <div class="header-top">
+                <div class="logo">🎓 BBA 5th Sem Hub</div>
+                <div class="header-actions">
+                    <button id="darkModeBtn" class="icon-btn" title="Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="exportBtn" class="icon-btn" title="Export Progress">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+            <p class="tagline">Track, plan & ace your semester ✅</p>
+
+            <div class="global-progress-card">
+                <div class="global-progress-header">
+                    <span><i class="fas fa-chart-line"></i> Semester Progress</span>
+                    <span id="globalProgressText">0%</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div id="globalProgressBar" class="progress-bar-fill"></div>
+                </div>
+                <div class="stats-row">
+                    <span id="streakDisplay"><i class="fas fa-fire"></i> Streak: 0 days</span>
+                    <span id="examCountdown"><i class="fas fa-calendar-alt"></i> Set exam date</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="tools-bar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search topics across all subjects...">
+            </div>
+            <button id="examDateBtn" class="tool-btn"><i class="fas fa-calendar"></i> Exam Date</button>
+            <button id="pomodoroToggle" class="tool-btn"><i class="fas fa-clock"></i> Pomodoro</button>
+            <button id="quizToggle" class="tool-btn"><i class="fas fa-brain"></i> Quick Quiz</button>
+        </div>
+
+        <div id="nextTopicBanner" class="next-topic-banner hidden">
+            <i class="fas fa-lightbulb"></i>
+            <span id="nextTopicText"></span>
+            <button id="goToNextTopic" class="banner-btn">Go</button>
+        </div>
+
+        <div id="pomodoroPanel" class="widget-panel hidden">
+            <div class="widget-header">
+                <h3><i class="fas fa-clock"></i> Pomodoro Timer</h3>
+                <button class="close-widget" data-close="pomodoroPanel"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="pomodoro-display" id="pomodoroTime">25:00</div>
+            <div class="pomodoro-controls">
+                <button id="pomodoroStart" class="pomo-btn start"><i class="fas fa-play"></i> Start</button>
+                <button id="pomodoroPause" class="pomo-btn pause hidden"><i class="fas fa-pause"></i> Pause</button>
+                <button id="pomodoroReset" class="pomo-btn reset"><i class="fas fa-redo"></i> Reset</button>
+            </div>
+            <p class="pomodoro-hint">25 min focus · 5 min break · Stay consistent!</p>
+        </div>
+
+        <div id="quizPanel" class="widget-panel hidden">
+            <div class="widget-header">
+                <h3><i class="fas fa-brain"></i> Quick Quiz</h3>
+                <button class="close-widget" data-close="quizPanel"><i class="fas fa-times"></i></button>
+            </div>
+            <p id="quizSubject" class="quiz-meta"></p>
+            <p id="quizQuestion" class="quiz-question"></p>
+            <div id="quizOptions" class="quiz-options"></div>
+            <p id="quizFeedback" class="quiz-feedback hidden"></p>
+            <button id="quizNext" class="tool-btn quiz-next-btn"><i class="fas fa-arrow-right"></i> Next Question</button>
+        </div>
+
+        <div class="nav-container">
+            <nav id="subjectNav" class="nav-grid"></nav>
+        </div>
+
+        <main class="glass-card">
+            <div class="card-header">
+                <h2 id="subjectTitle"><i class="fas fa-layer-group"></i> Select a Subject</h2>
+                <span id="progress-summary">0% Completed</span>
+            </div>
+
+            <div class="table-responsive">
+                <table id="studyTable">
+                    <thead>
+                        <tr>
+                            <th width="8%">Done?</th>
+                            <th width="20%">Topic 📚</th>
+                            <th width="24%">Detail 📝</th>
+                            <th width="10%">Priority</th>
+                            <th width="28%">Study Material 🔗</th>
+                            <th width="10%">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr>
+                            <td colspan="6" class="start-msg">
+                                Subject select karein aur parhai shuru karein! 🚀
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built for Success | BBA 5th Semester</p>
+            <button id="installBtn" class="install-btn hidden"><i class="fas fa-mobile-alt"></i> Install App</button>
+        </footer>
+    </div>
+
+    <div id="noteModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="noteModalTitle"><i class="fas fa-sticky-note"></i> Notes</h3>
+                <button id="closeNoteModal" class="close-widget"><i class="fas fa-times"></i></button>
+            </div>
+            <textarea id="noteTextarea" placeholder="Apni notes likhein... formulas, tips, reminders"></textarea>
+            <button id="saveNoteBtn" class="tool-btn save-note-btn"><i class="fas fa-save"></i> Save Note</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
